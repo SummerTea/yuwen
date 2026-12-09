@@ -1,0 +1,12 @@
+yuwen
+Copyright 2026 The yuwen Authors
+
+This product is derived from RAGFlow (https://github.com/infiniflow/ragflow),
+Copyright 2026 The InfiniFlow Authors, licensed under the Apache License 2.0.
+
+Portions of this project are modified from RAGFlow source files. Every derived
+file retains its original copyright header and carries a notice stating that
+the file was modified.
+
+Third-party components carried over from the upstream project are listed in
+docs/third-party.md together with their licenses and verification status.

@@ -1,0 +1,29 @@
+# Binaries
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.test
+*.out
+
+# Go workspace
+go.work
+go.work.sum
+
+# Test and coverage artifacts
+coverage.txt
+coverage.html
+*.prof
+
+# Downloaded lexical resources and model assets
+/assets/
+/deps/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# macOS
+.DS_Store
