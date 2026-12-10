@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-09T08:38:00.000Z",
+  "dependencies": [
+    {
+      "name": "infiniflow/ragflow",
+      "resolvedVersion": "dev-20261209-4-3-g739db5b60",
+      "repoUrl": "https://github.com/infiniflow/ragflow.git",
+      "ref": "739db5b60",
+      "path": ".slim/clonedeps/repos/infiniflow__ragflow",
+      "packagePath": "internal/service/nlp",
+      "localPath": "/Users/liurui/githome/reference/ragflow",
+      "reason": "wordnet.go, synonym.go, term_weight.go, query_builder.go, reranker.go — upstream source for normalization, lexical resources, weighting and query construction"
+    },
+    {
+      "name": "infiniflow/ragflow",
+      "resolvedVersion": "dev-20261209-4-3-g739db5b60",
+      "repoUrl": "https://github.com/infiniflow/ragflow.git",
+      "ref": "739db5b60",
+      "path": ".slim/clonedeps/repos/infiniflow__ragflow",
+      "packagePath": "internal/parser/chunk",
+      "localPath": "/Users/liurui/githome/reference/ragflow",
+      "reason": "preprocess/split/postprocess/delim chunk operators"
+    },
+    {
+      "name": "infiniflow/ragflow",
+      "resolvedVersion": "dev-20261209-4-3-g739db5b60",
+      "repoUrl": "https://github.com/infiniflow/ragflow.git",
+      "ref": "739db5b60",
+      "path": ".slim/clonedeps/repos/infiniflow__ragflow",
+      "packagePath": "internal/ingestion/component/chunker",
+      "localPath": "/Users/liurui/githome/reference/ragflow",
+      "reason": "general/token/title/group/hierarchy/qa chunkers"
+    },
+    {
+      "name": "infiniflow/ragflow",
+      "resolvedVersion": "dev-20261209-4-3-g739db5b60",
+      "repoUrl": "https://github.com/infiniflow/ragflow.git",
+      "ref": "739db5b60",
+      "path": ".slim/clonedeps/repos/infiniflow__ragflow",
+      "packagePath": "internal/binding/cpp",
+      "localPath": "/Users/liurui/githome/reference/ragflow",
+      "reason": "rag_analyzer.cpp segmentation algorithm to reimplement in pure Go"
+    },
+    {
+      "name": "infiniflow/ragflow",
+      "resolvedVersion": "dev-20261209-4-3-g739db5b60",
+      "repoUrl": "https://github.com/infiniflow/ragflow.git",
+      "ref": "739db5b60",
+      "path": ".slim/clonedeps/repos/infiniflow__ragflow",
+      "packagePath": "internal/rag/res",
+      "localPath": "/Users/liurui/githome/reference/ragflow",
+      "reason": "ner.json and synonym.json lexical assets"
+    },
+    {
+      "name": "infiniflow/ragflow",
+      "resolvedVersion": "dev-20261209-4-3-g739db5b60",
+      "repoUrl": "https://github.com/infiniflow/ragflow.git",
+      "ref": "739db5b60",
+      "path": ".slim/clonedeps/repos/infiniflow__ragflow",
+      "packagePath": "internal/tokenizer",
+      "localPath": "/Users/liurui/githome/reference/ragflow",
+      "reason": "token counting and budget logic"
+    }
+  ]
+}

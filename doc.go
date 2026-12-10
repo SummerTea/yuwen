@@ -1,27 +1,36 @@
-// Package yuwen is a Go toolkit for Chinese-first text processing.
+// Package yuwen is a Chinese-first text processing, query planning, scoring,
+// and chunking toolkit intended to be imported by other Go programs.
 //
-// The toolkit covers the text pipeline a retrieval system needs: segmentation,
-// normalization, lexical resources, chunking, token counting, term weighting,
-// query construction, result scoring, graph scoring, and LLM-backed
-// extraction. Everything runs on CPU; model access goes through
-// OpenAI-compatible HTTP endpoints in package llm.
+// # Positioning
 //
-// # Packages
+// yuwen is a library, not a service and not a command. It has no global
+// mutable state, performs no implicit file or network I/O, and has no init
+// side effects. Every capability is reached through an explicit constructor
+// that takes its configuration and its resources from the caller.
 //
-//	huqie      Chinese word segmentation
-//	normalize  text normalization, stemming, lemmatization
-//	dict       lexical resources
-//	chunk      document chunking
-//	count      token counting and budget control
-//	weight     term weighting and keyword extraction
-//	query      query construction and result scoring
-//	graph      knowledge-graph scoring
-//	extract    LLM-backed extraction
-//	llm        OpenAI-compatible model client
+// # Hybrid Cgo Isolation
 //
-// # Attribution
+// Package tokenize directly reuses upstream RAGFlow's C++ rag_analyzer (huqie)
+// through a self-contained cgo package (internal/raganalyzer) that compiles
+// all required C/C++ sources directly via go build without CMake or system
+// package dependencies. Every other package in yuwen (normalize, weight,
+// query, query/es, query/pg, query/fts5, score, count, chunk, pattern) is
+// 100% pure Go using only the Go standard library and compiles with
+// CGO_ENABLED=0. Root go.mod carries zero third-party Go module dependencies.
 //
-// yuwen is derived from RAGFlow (https://github.com/infiniflow/ragflow),
-// Copyright 2026 The InfiniFlow Authors, licensed under the Apache License 2.0.
-// See NOTICE for details.
+// # Concurrency and Hot Reload
+//
+// Values returned by constructors are immutable and safe for concurrent use by
+// multiple goroutines. Returned slices are owned by the caller.
+//
+// tokenize.Segmenter supports fast overlay derivation via WithOverlay (sharing
+// the underlying read-only base trie) and reference-counted Close, allowing host
+// applications to hot-reload domain dictionaries atomically without disrupting
+// in-flight calls.
+//
+// # Resources
+//
+// Large dictionaries and vocabularies are never embedded. Callers supply them
+// explicitly via Config (paths for tokenize C++ assets, io.ReaderAt+Size for
+// pure-Go vocabularies). See docs/design.md and docs/resources.md.
 package yuwen

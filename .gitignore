@@ -19,6 +19,7 @@ coverage.html
 # Downloaded lexical resources and model assets
 /assets/
 /deps/
+testdata/large/
 
 # Editors
 .idea/
@@ -27,3 +28,7 @@ coverage.html
 
 # macOS
 .DS_Store
+
+# BEGIN oh-my-opencode-slim clonedeps
+.slim/clonedeps/repos/
+# END oh-my-opencode-slim clonedeps
