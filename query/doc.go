@@ -1,8 +1,8 @@
-// Package query builds retrieval queries and scores results: full-text and
-// paragraph query construction, token and hybrid similarity, score
-// normalization, model-free reranking, rank-feature weighting, and keyword
-// highlighting.
+// Package query builds engine-agnostic weighted retrieval query plans from raw
+// user queries or paragraphs.
 //
-// Derived from RAGFlow internal/service/nlp/query_builder.go, reranker.go, and
-// retrieval.go.
+// Plans produced by Planner contain clean, unescaped terms and structural
+// expansion metadata (weights, synonyms, fine-grained decompositions,
+// proximity constraints, and minimum-should-match ratios). Dialect-specific
+// escaping and syntax live exclusively in query/es, query/pg, and query/fts5.
 package query
