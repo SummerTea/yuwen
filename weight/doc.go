@@ -1,7 +1,9 @@
-// Package weight scores terms and extracts keywords: TF-IDF weighted by part
-// of speech, short-token phrase merging, out-of-vocabulary frequency
-// heuristics, and inverted-index tag matching.
+// Package weight computes term weights (BM25-style dual IDF modulated by
+// named-entity types, POS tags, optional Chinese surname detection, and
+// alphabetic OOV heuristics), extracts keywords, and provides synonym lookup
+// with optional WordNet fallback.
 //
-// Derived from RAGFlow internal/service/nlp/term_weight.go and
-// internal/ingestion/component/extractor_tag.go.
+// All code in weight is 100% pure Go using only the Go standard library and
+// interacts with arbitrary tokenizers (including *tokenize.Segmenter) through
+// the small consumer-side Tokenizer interface.
 package weight

@@ -1,7 +1,9 @@
-// Package normalize provides text normalization for retrieval: traditional to
-// simplified Chinese conversion, full-width to half-width folding, case
-// folding, diacritic folding, Snowball stemming, and WordNet lemmatization.
+// Package normalize provides stateless pure-Go text normalization, language
+// detection, and query question-word stripping.
 //
-// Derived from RAGFlow internal/binding/cpp (opencc, stemmer,
-// wordnet_lemmatizer) and internal/service/nlp/query_builder.go.
+// All functions in this package are pure CPU transforms using only the Go
+// standard library. TradToSimp uses an embedded common-character table for
+// single-character Traditional-to-Simplified Chinese normalization; callers
+// requiring full OpenCC phrase-level conversion can supply an OpenCC dictionary
+// directory to tokenize.Config or use TradToSimpWithMap.
 package normalize
