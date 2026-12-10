@@ -1,9 +1,13 @@
-// Package count implements token counting and budget control for the four
-// tokenizer families the toolkit supports: cl100k BPE, HuggingFace
-// tokenizer.json BPE, SentencePiece Unigram, and BERT WordPiece.
+// Package count provides 100% pure-Go token counting, budget trimming, and
+// conversation message fitting for LLM and embedding pipelines.
 //
-// It also carries the embedding token limiter, message fitting, and usage
-// accounting.
+// Supported counters:
+//   - Heuristic (Tier 0, zero resources)
+//   - Tiktoken BPE (cl100k_base, o200k_base, r50k_base; Tier 2 Source)
+//   - HuggingFace tokenizer.json BPE (Qwen, Llama, Metaspace; Tier 2 Source)
+//   - SentencePiece Unigram (.model protobuf & tokenizer.json; Tier 2 Source)
+//   - BERT WordPiece (vocab.txt & tokenizer.json; Tier 2 Source)
 //
-// Derived from RAGFlow internal/tokenizer.
+// All Tier 2 resources are caller-supplied via Source (io.ReaderAt + Size) and
+// are never retained or closed by yuwen.
 package count

@@ -1,9 +1,14 @@
-// Package chunk splits documents into retrievable units.
+// Package chunk provides pure-Go document chunking primitives and pipelines:
 //
-// It provides the preprocess/split/postprocess operator pipeline plus the
-// document-level chunkers: general, token-budgeted, title-hierarchy,
-// grouped-title, hierarchy-path, QA, table, page, and manual.
+//   - Text preprocessing (newline cleanup, line-whitespace trimming, soft-wrap merging)
+//   - Basic chunkers: Length, Sentence, Paragraph, Delimiter, Recursive
+//   - Structured chunkers: MarkdownHeader, Bullet (Chinese legal/official & English legal)
+//   - Markdown table parsing & key-value linearization (MarkdownTablesToKV)
+//   - Post-processing: Merge and Filter
+//   - Cascade hybrid pipeline combining structural detection, table linearization,
+//     recursive fallback, and post-processing
 //
-// Derived from RAGFlow internal/parser/chunk and
-// internal/ingestion/component/chunker.
+// Length accounting interacts with arbitrary tokenizers (including *count.*
+// counters) through the single-method Counter interface, defaulting to Unicode
+// rune counting.
 package chunk
